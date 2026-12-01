@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabriel Reis | Risco de Crédito e Dados</title>
+<meta name="description" content="Analista sênior de crédito e dados. Engenheiro eletricista, MBA em Data Science com IA. Python, SQL, Databricks, IFRS 9.">
+<meta property="og:title" content="Gabriel Reis | Risco de Crédito e Dados">
+<meta property="og:description" content="Da lógica do xadrez ao risco de crédito: minha trajetória em 6 lances.">
+<style>
+:root{--bg:#0b1020;--panel:#131a30;--line:#25304f;--ink:#e8ecf8;--mute:#9aa6c7;--gold:#f0b429;--sq1:#1c2644;--sq2:#2a3760}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--gold)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header.nav{position:sticky;top:0;z-index:10;background:rgba(11,16,32,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:20px;align-items:center;justify-content:space-between;height:56px}
+.nav b{letter-spacing:.02em}
+.nav nav a{color:var(--mute);text-decoration:none;margin-left:18px;font-size:15px}
+.nav nav a:hover{color:var(--ink)}
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.1;margin:0 0 14px}
+h2{font-size:28px;margin:0 0 8px}
+.lead{color:var(--mute);font-size:19px;max-width:620px}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.hero img{width:100%;max-width:340px;border-radius:50% 50% 46% 54%/55% 45% 55% 45%;border:3px solid var(--gold);justify-self:center;background:var(--panel)}
+.btn{display:inline-block;margin:18px 12px 0 0;padding:11px 20px;border-radius:8px;background:var(--gold);color:#1a1300;font-weight:700;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,button:focus-visible,.sq:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.story p{max-width:720px}
+.chess{display:grid;grid-template-columns:minmax(280px,440px) 1fr;gap:32px;align-items:start;margin-top:28px}
+.board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border:2px solid var(--line);border-radius:8px;overflow:hidden;position:relative}
+.sq{background:var(--sq1);border:0;padding:0;position:relative;cursor:default;font-size:0}
+.sq.dark{background:var(--sq2)}
+.sq.stop{cursor:pointer;box-shadow:inset 0 0 0 2px var(--gold)}
+.sq.stop::after{content:attr(data-n);font:700 13px system-ui;color:var(--gold);position:absolute;top:3px;left:5px}
+.sq.on{background:#5b4710}
+.knight{position:absolute;width:12.5%;height:12.5%;display:grid;place-items:center;font-size:clamp(26px,6.4vw,50px);transition:transform .55s cubic-bezier(.3,.7,.2,1);pointer-events:none;color:#fff;text-shadow:0 2px 6px #000}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;min-height:250px}
+.card small{color:var(--gold);font-weight:700;letter-spacing:.06em}
+.card h3{margin:6px 0 4px;font-size:22px}
+.card .org{color:var(--mute);margin-bottom:10px}
+.card ul{margin:0;padding-left:20px}
+.ctrl{display:flex;gap:10px;margin-top:14px}
+.ctrl button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 16px;font:inherit;cursor:pointer}
+.ctrl button:disabled{opacity:.4;cursor:default}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:24px}
+.num{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.num b{display:block;font-size:34px;color:var(--gold);line-height:1.1}
+.num span{color:var(--mute);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tags span{border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:15px;color:var(--mute)}
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:22px}
+.proj a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;text-decoration:none;color:var(--ink)}
+.proj a:hover{border-color:var(--gold)}
+.proj a span{display:block;color:var(--mute);font-size:15px;margin-top:6px}
+footer{padding:36px 0;color:var(--mute);font-size:15px}
+@media(max-width:780px){.hero,.chess{grid-template-columns:1fr}.nav nav{display:none}}
+@media(prefers-reduced-motion:reduce){.knight{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap"><b>Gabriel Reis</b>
+<nav><a href="#historia">História</a><a href="#lances">Trajetória</a><a href="#numeros">Resultados</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a></nav></div></header>
+
+<main>
+<section><div class="wrap hero">
+  <div>
+    <h1>Resolvo problemas com lógica. Hoje, com dados e crédito.</h1>
+    <p class="lead">Analista sênior de crédito e dados, com mais de 8 anos em risco de crédito. Engenheiro eletricista, MBA em Data Science com IA. Python, SQL, Databricks e IFRS 9.</p>
+    <a class="btn" href="#lances">Ver minha trajetória</a><a class="btn ghost" href="#contato">Falar comigo</a>
+  </div>
+  <img src="assets/foto.png" alt="Foto de Gabriel Reis">
+</div></section>
+
+<section id="historia"><div class="wrap story">
+  <h2>Tudo começou no tabuleiro</h2>
+  <p>Meu pai me ensinou a jogar xadrez quando eu era criança. Foi ali que peguei gosto por raciocínio lógico: olhar para um problema, enxergar vários lances à frente e escolher o melhor.</p>
+  <p>Esse gosto me levou à programação e à Engenharia Elétrica. Hoje uso a mesma cabeça para montar soluções como um mágico: pego um problema que parece confuso, resolvo por etapas e entrego algo que funciona. No crédito, isso vira política, modelo e dados que decidem bem.</p>
+</div></section>
+
+<section id="lances"><div class="wrap">
+  <h2>Minha trajetória em 6 lances</h2>
+  <p class="lead">O cavalo percorre as casas douradas. Clique em uma casa, use os botões ou as setas do teclado.</p>
+  <div class="chess">
+    <div>
+      <div class="board" id="board" role="group" aria-label="Tabuleiro com os 6 lances da trajetória"><div class="knight" id="knight" aria-hidden="true">♞</div></div>
+      <div class="ctrl"><button id="prev">← Lance anterior</button><button id="next">Próximo lance →</button></div>
+    </div>
+    <article class="card" id="card" aria-live="polite"></article>
+  </div>
+</div></section>
+
+<section id="numeros"><div class="wrap">
+  <h2>Resultados em números</h2>
+  <div class="nums">
+    <div class="num"><b>1,6 mi+</b><span>revendedoras no motor de crédito automático que construí na Natura</span></div>
+    <div class="num"><b>R$ 500 mi+</b><span>em limites de crédito atribuídos pelo motor, antes um processo manual</span></div>
+    <div class="num"><b>12% → &lt;4%</b><span>inadimplência no varejo da Elsys, com nova política e motor de decisão</span></div>
+    <div class="num"><b>−8%</b><span>inadimplência inicial na Natura, validada com testes A/B</span></div>
+    <div class="num"><b>50+ h</b><span>de trabalho manual poupadas por ciclo com um robô de conciliação bancária</span></div>
+    <div class="num"><b>horas → minutos</b><span>no tempo de relatórios de risco, com pipelines em Python e SQL</span></div>
+  </div>
+  <div class="tags" aria-label="Ferramentas e temas">
+    <span>Python</span><span>SQL</span><span>PySpark</span><span>Databricks</span><span>Power BI</span><span>IFRS 9</span><span>PD / LGD / ECL</span><span>Política de crédito</span><span>Testes A/B</span><span>Validação de modelos</span>
+  </div>
+</div></section>
+
+<section id="projetos"><div class="wrap">
+  <h2>Projetos no GitHub</h2>
+  <div class="proj">
+    <a href="https://github.com/reis3197/rag-credit-policy-assistant" target="_blank" rel="noopener"><b>RAG Credit Policy Assistant</b><span>Assistente com Claude + Chroma: acesso por perfil, respostas com citação e avaliação de recuperação.</span></a>
+    <a href="https://github.com/reis3197/Score-Credito" target="_blank" rel="noopener"><b>Score de Crédito</b><span>Modelo de classificação de crédito em Python.</span></a>
+    <a href="https://github.com/reis3197/Modelo-Previsao-Fraude" target="_blank" rel="noopener"><b>Previsão de Fraude</b><span>Modelo preditivo de fraude.</span></a>
+    <a href="https://github.com/reis3197?tab=repositories" target="_blank" rel="noopener"><b>Todos os repositórios →</b><span>Machine learning, análise de dados e APIs.</span></a>
+  </div>
+</div></section>
+
+<section id="contato" style="border-bottom:0"><div class="wrap">
+  <h2>Vamos conversar?</h2>
+  <p class="lead">Disponível para atuar de forma remota, como PJ ou via EOR.</p>
+  <a class="btn" href="https://www.linkedin.com/in/reis3197" target="_blank" rel="noopener">LinkedIn</a>
+  <a class="btn ghost" href="https://github.com/reis3197" target="_blank" rel="noopener">GitHub</a>
+  <a class="btn ghost" href="mailto:reis3197@hotmail.com">E-mail</a>
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 Gabriel Reis · São Paulo, Brasil</div></footer>
+
+<script>
+// Cada lance é um movimento de cavalo válido: (dx,dy) = (1,2) ou (2,1).
+const STEPS=[
+ {c:1,r:0,when:"2016 – 2020",t:"Engenharia Elétrica",o:"Universidade de Mogi das Cruzes (UMC)",l:["Aqui a lógica do xadrez virou método.","Base de matemática, sistemas e resolução de problemas."]},
+ {c:2,r:2,when:"2017",t:"Analista de Crédito",o:"Acreditar Banco · Mogi das Cruzes",l:["Primeiro contato com crédito: análise de balanço, fluxo de caixa e risco de recebíveis.","Pareceres de crédito para o Comitê."]},
+ {c:4,r:3,when:"2020 – 2023",t:"Analista Sênior de Crédito",o:"Accredito · fintech regulada pelo Banco Central",l:["Modelos de PD validados (KS, AUC) e grupos de LGD sob IFRS 9 / CMN 4966.","Pipelines em Python e SQL: relatórios de horas para minutos.","Relatórios regulatórios automáticos para o Banco Central."]},
+ {c:5,r:5,when:"2024 – 2025",t:"Analista Sênior de Risco e Política de Crédito",o:"Elsys · Valinhos, SP",l:["Nova política e motor de decisão no varejo: inadimplência de ~12% para menos de 4%.","Robô em Python que poupou mais de 50 horas de trabalho manual por ciclo.","Curvas de vintage apresentadas ao Comitê de Crédito."]},
+ {c:7,r:6,when:"2025 – hoje",t:"Analista Sênior de Estratégia de Crédito",o:"Natura · São Paulo",l:["Políticas de crédito para 1,6 mi+ revendedoras, validadas com testes A/B.","Motor automático de atribuição de crédito em Python e SQL (R$ 500 mi+ em limites).","Dashboards em Power BI usados pela liderança, e análises diárias no Databricks."]},
+ {c:6,r:4,when:"2025 – 2026",t:"MBA em Data Science, IA e Big Data",o:"PUCRS",l:["Segundo MBA, depois de Finanças Corporativas e Controladoria (USP/Esalq).","Foco em machine learning e IA aplicada a negócios.","Caminho de especialista em crédito e dados, e, no futuro, gestão."]}
+];
+STEPS.forEach((s,i)=>{if(i){const d=Math.abs(s.c-STEPS[i-1].c)*Math.abs(s.r-STEPS[i-1].r);console.assert(d===2,"lance "+i+" não é de cavalo")}});
+const board=document.getElementById("board"),knight=document.getElementById("knight"),card=document.getElementById("card"),prev=document.getElementById("prev"),next=document.getElementById("next");
+let cur=0;
+const sqs={};
+for(let r=7;r>=0;r--)for(let c=0;c<8;c++){
+  const b=document.createElement("button");b.className="sq"+((c+r)%2?"":" dark");b.tabIndex=-1;
+  const k=c+","+r;sqs[k]=b;board.insertBefore(b,knight);
+}
+STEPS.forEach((s,i)=>{const b=sqs[s.c+","+s.r];b.classList.add("stop");b.dataset.n=i+1;b.tabIndex=0;b.setAttribute("aria-label","Lance "+(i+1)+": "+s.t);b.style.fontSize="0";b.onclick=()=>go(i)});
+function go(i){
+  cur=i;const s=STEPS[i];
+  document.querySelectorAll(".sq.on").forEach(e=>e.classList.remove("on"));
+  sqs[s.c+","+s.r].classList.add("on");
+  knight.style.left="0";knight.style.top="0";
+  knight.style.transform="translate("+(s.c*100)+"%,"+((7-s.r)*100)+"%)";
+  card.innerHTML="<small>LANCE "+(i+1)+" DE 6 · "+s.when+"</small><h3>"+s.t+"</h3><div class=org>"+s.o+"</div><ul>"+s.l.map(x=>"<li>"+x+"</li>").join("")+"</ul>";
+  prev.disabled=i===0;next.disabled=i===STEPS.length-1;
+}
+prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"&&cur<5)go(cur+1);if(e.key==="ArrowLeft"&&cur>0)go(cur-1)});
+go(0);
+</script>
+</body>
+</html>
