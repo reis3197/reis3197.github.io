@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabriel Reis | Credit Risk and Data</title>
+<meta name="description" content="Senior credit and data analyst. Electrical engineer, MBA in Data Science with AI. Python, SQL, Databricks, IFRS 9.">
+<meta property="og:title" content="Gabriel Reis | Credit Risk and Data">
+<meta property="og:description" content="From chess logic to credit risk: my career in 6 moves.">
+<style>
+:root{--bg:#0b1020;--panel:#131a30;--line:#25304f;--ink:#e8ecf8;--mute:#9aa6c7;--gold:#f0b429;--sq1:#1c2644;--sq2:#2a3760}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--gold)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header.nav{position:sticky;top:0;z-index:10;background:rgba(11,16,32,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:20px;align-items:center;justify-content:space-between;height:56px}
+.nav b{letter-spacing:.02em}
+.nav nav a{color:var(--mute);text-decoration:none;margin-left:18px;font-size:15px}
+.nav nav a:hover{color:var(--ink)}
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.1;margin:0 0 14px}
+h2{font-size:28px;margin:0 0 8px}
+.lead{color:var(--mute);font-size:19px;max-width:620px}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.hero img{width:100%;max-width:340px;border-radius:50% 50% 46% 54%/55% 45% 55% 45%;border:3px solid var(--gold);justify-self:center;background:var(--panel)}
+.btn{display:inline-block;margin:18px 12px 0 0;padding:11px 20px;border-radius:8px;background:var(--gold);color:#1a1300;font-weight:700;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,button:focus-visible,.sq:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.story p{max-width:720px}
+.chess{display:grid;grid-template-columns:minmax(280px,440px) 1fr;gap:32px;align-items:start;margin-top:28px}
+.board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border:2px solid var(--line);border-radius:8px;overflow:hidden;position:relative}
+.sq{background:var(--sq1);border:0;padding:0;position:relative;cursor:default;font-size:0}
+.sq.dark{background:var(--sq2)}
+.sq.stop{cursor:pointer;box-shadow:inset 0 0 0 2px var(--gold)}
+.sq.stop::after{content:attr(data-n);font:700 13px system-ui;color:var(--gold);position:absolute;top:3px;left:5px}
+.sq.on{background:#5b4710}
+.knight{position:absolute;width:12.5%;height:12.5%;display:grid;place-items:center;font-size:clamp(26px,6.4vw,50px);transition:transform .55s cubic-bezier(.3,.7,.2,1);pointer-events:none;color:#fff;text-shadow:0 2px 6px #000}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;min-height:250px}
+.card small{color:var(--gold);font-weight:700;letter-spacing:.06em}
+.card h3{margin:6px 0 4px;font-size:22px}
+.card .org{color:var(--mute);margin-bottom:10px}
+.card ul{margin:0;padding-left:20px}
+.ctrl{display:flex;gap:10px;margin-top:14px}
+.ctrl button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 16px;font:inherit;cursor:pointer}
+.ctrl button:disabled{opacity:.4;cursor:default}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:24px}
+.num{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.num b{display:block;font-size:34px;color:var(--gold);line-height:1.1}
+.num span{color:var(--mute);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tags span{border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:15px;color:var(--mute)}
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:22px}
+.proj a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;text-decoration:none;color:var(--ink)}
+.proj a:hover{border-color:var(--gold)}
+.proj a span{display:block;color:var(--mute);font-size:15px;margin-top:6px}
+footer{padding:36px 0;color:var(--mute);font-size:15px}
+@media(max-width:780px){.hero,.chess{grid-template-columns:1fr}.nav nav{display:none}}
+@media(prefers-reduced-motion:reduce){.knight{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap"><b>Gabriel Reis</b>
+<nav><a href="#historia">Story</a><a href="#lances">Career</a><a href="#numeros">Results</a><a href="#projetos">Projects</a><a href="#contato">Contact</a><a href="../" hreflang="pt-BR">PT</a></nav></div></header>
+
+<main>
+<section><div class="wrap hero">
+  <div>
+    <h1>I solve problems with logic. Today, with data and credit.</h1>
+    <p class="lead">Senior credit and data analyst with 8+ years in credit risk. Electrical engineer, MBA in Data Science with AI. Python, SQL, Databricks and IFRS 9.</p>
+    <a class="btn" href="#lances">See my career</a><a class="btn ghost" href="#contato">Get in touch</a>
+  </div>
+  <img src="../assets/foto.png" alt="Photo of Gabriel Reis">
+</div></section>
+
+<section id="historia"><div class="wrap story">
+  <h2>It all started on the chessboard</h2>
+  <p>My dad taught me to play chess when I was a kid. That is where I fell in love with logical thinking: looking at a problem, seeing several moves ahead and choosing the best one.</p>
+  <p>That led me to programming and Electrical Engineering. Today I use the same mindset to build solutions like a magician: I take a problem that looks messy, solve it step by step and deliver something that works. In credit, that becomes policy, models and data that make good decisions.</p>
+</div></section>
+
+<section id="lances"><div class="wrap">
+  <h2>My career in 6 moves</h2>
+  <p class="lead">The knight travels through the golden squares. Click a square, use the buttons or the arrow keys.</p>
+  <div class="chess">
+    <div>
+      <div class="board" id="board" role="group" aria-label="Chessboard with the 6 moves of my career"><div class="knight" id="knight" aria-hidden="true">♞</div></div>
+      <div class="ctrl"><button id="prev">← Previous move</button><button id="next">Next move →</button></div>
+    </div>
+    <article class="card" id="card" aria-live="polite"></article>
+  </div>
+</div></section>
+
+<section id="numeros"><div class="wrap">
+  <h2>Results in numbers</h2>
+  <div class="nums">
+    <div class="num"><b>1.6M+</b><span>resellers covered by the automated credit engine I built at Natura</span></div>
+    <div class="num"><b>R$ 500M+</b><span>in credit limits assigned by the engine, replacing a manual process</span></div>
+    <div class="num"><b>12% → &lt;4%</b><span>retail delinquency at Elsys, with a new policy and decision engine</span></div>
+    <div class="num"><b>−8%</b><span>early-stage delinquency at Natura, validated with A/B tests</span></div>
+    <div class="num"><b>50+ h</b><span>of manual work saved per cycle with a bank reconciliation bot</span></div>
+    <div class="num"><b>hours → minutes</b><span>for risk reports, with Python and SQL pipelines</span></div>
+  </div>
+  <div class="tags" aria-label="Tools and topics">
+    <span>Python</span><span>SQL</span><span>PySpark</span><span>Databricks</span><span>Power BI</span><span>IFRS 9</span><span>PD / LGD / ECL</span><span>Credit policy</span><span>A/B testing</span><span>Model validation</span>
+  </div>
+</div></section>
+
+<section id="projetos"><div class="wrap">
+  <h2>Projects on GitHub</h2>
+  <div class="proj">
+    <a href="https://github.com/reis3197/rag-credit-policy-assistant" target="_blank" rel="noopener"><b>RAG Credit Policy Assistant</b><span>Assistant built with Claude + Chroma: role-based access, cited answers and retrieval evaluation.</span></a>
+    <a href="https://github.com/reis3197/Score-Credito" target="_blank" rel="noopener"><b>Credit Score</b><span>Credit classification model in Python.</span></a>
+    <a href="https://github.com/reis3197/Modelo-Previsao-Fraude" target="_blank" rel="noopener"><b>Fraud Prediction</b><span>Predictive fraud model.</span></a>
+    <a href="https://github.com/reis3197?tab=repositories" target="_blank" rel="noopener"><b>All repositories →</b><span>Machine learning, data analysis and APIs.</span></a>
+  </div>
+</div></section>
+
+<section id="contato" style="border-bottom:0"><div class="wrap">
+  <h2>Let's talk?</h2>
+  <p class="lead">Available to work remotely, as a contractor or via EOR.</p>
+  <a class="btn" href="https://www.linkedin.com/in/reis3197" target="_blank" rel="noopener">LinkedIn</a>
+  <a class="btn ghost" href="https://github.com/reis3197" target="_blank" rel="noopener">GitHub</a>
+  <a class="btn ghost" href="mailto:reis3197@hotmail.com">Email</a>
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 Gabriel Reis · São Paulo, Brazil</div></footer>
+
+<script>
+// Cada lance é um movimento de cavalo válido: (dx,dy) = (1,2) ou (2,1).
+const STEPS=[
+ {c:1,r:0,when:"2016 – 2020",t:"Electrical Engineering",o:"University of Mogi das Cruzes (UMC)",l:["Where chess logic became method.","A foundation in math, systems and problem solving."]},
+ {c:2,r:2,when:"2017",t:"Credit Analyst",o:"Acreditar Banco · Mogi das Cruzes",l:["First contact with credit: balance sheet, cash flow and receivables risk analysis.","Credit memos for the Credit Committee."]},
+ {c:4,r:3,when:"2020 – 2023",t:"Senior Credit Analyst",o:"Accredito · fintech regulated by the Central Bank of Brazil",l:["PD models validated (KS, AUC) and LGD groups under IFRS 9 / CMN 4966.","Python and SQL pipelines: reports from hours to minutes.","Automated regulatory reporting to the Central Bank."]},
+ {c:5,r:5,when:"2024 – 2025",t:"Senior Credit Risk & Policy Analyst",o:"Elsys · Valinhos, SP",l:["New retail credit policy and decision engine: delinquency from ~12% to under 4%.","Python bot that saved 50+ hours of manual work per cycle.","Vintage curves presented to the Credit Committee."]},
+ {c:7,r:6,when:"2025 – present",t:"Senior Credit Strategy Analyst",o:"Natura · São Paulo",l:["Credit policies for 1.6M+ resellers, validated with A/B tests.","Automated credit assignment engine in Python and SQL (R$ 500M+ in limits).","Power BI dashboards used by leadership, and daily analysis on Databricks."]},
+ {c:6,r:4,when:"2025 – 2026",t:"MBA in Data Science, AI & Big Data",o:"PUCRS",l:["Second MBA, after Corporate Finance & Controllership (USP/Esalq).","Focus on machine learning and AI applied to business.","Path toward a credit and data specialist and, in the future, management."]}
+];
+STEPS.forEach((s,i)=>{if(i){const d=Math.abs(s.c-STEPS[i-1].c)*Math.abs(s.r-STEPS[i-1].r);console.assert(d===2,"lance "+i+" não é de cavalo")}});
+const board=document.getElementById("board"),knight=document.getElementById("knight"),card=document.getElementById("card"),prev=document.getElementById("prev"),next=document.getElementById("next");
+let cur=0;
+const sqs={};
+for(let r=7;r>=0;r--)for(let c=0;c<8;c++){
+  const b=document.createElement("button");b.className="sq"+((c+r)%2?"":" dark");b.tabIndex=-1;
+  const k=c+","+r;sqs[k]=b;board.insertBefore(b,knight);
+}
+STEPS.forEach((s,i)=>{const b=sqs[s.c+","+s.r];b.classList.add("stop");b.dataset.n=i+1;b.tabIndex=0;b.setAttribute("aria-label","Move "+(i+1)+": "+s.t);b.style.fontSize="0";b.onclick=()=>go(i)});
+function go(i){
+  cur=i;const s=STEPS[i];
+  document.querySelectorAll(".sq.on").forEach(e=>e.classList.remove("on"));
+  sqs[s.c+","+s.r].classList.add("on");
+  knight.style.left="0";knight.style.top="0";
+  knight.style.transform="translate("+(s.c*100)+"%,"+((7-s.r)*100)+"%)";
+  card.innerHTML="<small>MOVE "+(i+1)+" OF 6 · "+s.when+"</small><h3>"+s.t+"</h3><div class=org>"+s.o+"</div><ul>"+s.l.map(x=>"<li>"+x+"</li>").join("")+"</ul>";
+  prev.disabled=i===0;next.disabled=i===STEPS.length-1;
+}
+prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"&&cur<5)go(cur+1);if(e.key==="ArrowLeft"&&cur>0)go(cur-1)});
+go(0);
+</script>
+</body>
+</html>
